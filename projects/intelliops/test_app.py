@@ -33,3 +33,16 @@ class SalesTests(unittest.TestCase):
         days = [r[0] for r in analyse(sample())["daily"]]
         result = analyse("date,product,revenue\n" + "\n".join(f"{d},A,0" for d in days))
         self.assertEqual(result["selected"], "Previous week")
+
+    def test_holdout_does_not_select_model(self):
+        original = analyse(sample())
+        changed = analyse(sample() + "\n2026-04-30,Audio,100000")
+        for key in ("selected", "regression", "seasonal"):
+            self.assertEqual(original[key], changed[key])
+        self.assertEqual(len(original["folds"]), 9)
+        self.assertNotEqual(original["folds"][-1], changed["folds"][-1])
+
+    def test_minimum_history_and_reconciliation(self):
+        data = analyse("\n".join(sample().splitlines()[:106]))
+        self.assertEqual(len(data["folds"]), 2)
+        self.assertEqual(sum(v for _, _, v in data["breakdown"]), data["total"])

@@ -54,6 +54,10 @@ def analyse(raw):
                 raise ValueError(f"Check the date, product and whole rupees on line {rows.line_num}.")
             db.execute("INSERT INTO sales VALUES (?, ?, ?)", (day.isoformat(), product, amount))
         daily = db.execute("SELECT day, SUM(revenue) FROM sales GROUP BY day ORDER BY day").fetchall()
+        breakdown = db.execute("""
+            SELECT day, product, SUM(revenue) FROM sales
+            GROUP BY day, product ORDER BY day, product
+        """).fetchall()
         products = db.execute("""
             SELECT product, SUM(revenue) AS total FROM sales
             GROUP BY product ORDER BY total DESC, product LIMIT 5
@@ -66,14 +70,25 @@ def analyse(raw):
         raise ValueError("Use consecutive dates before year 9999. Include zero-sales days.")
     values = [v for _, v in daily]
 
-    def mae(estimate):
-        return round(sum(abs(a - b) for a, b in zip(values[-7:], estimate)) / 7, 2)
+    # Select on earlier weeks only. Keep the last week for an honest replay.
+    folds = []
+    for weeks in range(min(9, (len(values) - 21) // 7), 0, -1):
+        cut = len(values) - weeks * 7
+        train, actual = values[:cut], values[cut:cut + 7]
 
-    regression = mae(predict(values[:-7]))
-    seasonal = mae(values[-14:-7])
+        def error(estimate):
+            return sum(abs(a - b) for a, b in zip(actual, estimate))
+
+        folds.append(dict(start=daily[cut][0], regression=error(predict(train)),
+                          seasonal=error(train[-7:])))
+
+    def score(key):
+        return round(sum(f[key] for f in folds[:-1]) / (7 * (len(folds) - 1)), 2)
+
+    regression, seasonal = score("regression"), score("seasonal")
     use_model = regression < seasonal
     forecast = predict(values) if use_model else values[-7:]
-    return dict(daily=daily, products=products, total=sum(values),
+    return dict(folds=folds, breakdown=breakdown, daily=daily, products=products, total=sum(values),
                 regression=regression, seasonal=seasonal,
                 selected="Linear regression" if use_model else "Previous week",
                 forecast=[((end + timedelta(days=i)).isoformat(), v)

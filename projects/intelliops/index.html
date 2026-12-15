@@ -2,90 +2,68 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IntelliOps · Revenue</title>
+<title>IntelliOps · Revenue intelligence</title>
 <style>
 *{box-sizing:border-box}
-body{background:#f3f6f7;color:#152e39;font:15px/1.55 system-ui;margin:auto;padding:4vw;max-width:1160px}
-header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-strong{font-size:22px;letter-spacing:-1px}
-strong:before{content:'◩';color:#008274;margin-right:9px}
-button,label,a{font:inherit;color:#06665c;cursor:pointer}
-button{border:none;background:none}
-label{background:#075c56;color:white;padding:10px 18px;border-radius:9px;position:relative}
-input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
-label:focus-within{outline:3px solid orange}
-h1{letter-spacing:-1.7px;font-size:clamp(28px,4vw,42px);margin:42px 0 0}
-p,small{color:#516875}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
-article{background:white;border:1px solid #dfe7eb;padding:22px;border-radius:16px;min-width:0;overflow-wrap:anywhere}
-b{display:block;font-size:27px;letter-spacing:-1px}
-h2{font-size:17px;margin:0 0 12px}
-#chart{margin:16px 0;background:#102f39;color:white}
-svg{width:100%;display:block;margin:18px 0}
-i{display:block;height:7px;border-radius:5px;background:#15a893;margin:6px 0 14px}
-#status{color:#ae3425}
+body{margin:0;color:#191e36;background:#f6f7fc;font:14px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.row,.tools,.brand,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{background:white;border-bottom:1px solid #e4e5ed;padding:17px 4vw}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:750}
+.logo{background:#5347ee;display:flex;align-items:end;gap:3px;padding:9px;border-radius:11px;transform:rotate(-6deg)}
+.logo i{background:white;width:4px;border-radius:3px;height:9px}
+.logo i+i{height:18px}.logo i:last-child{height:14px}
+button,a,label,select{font:inherit;font-weight:600;color:#555d77;text-decoration:none;border:0;background:none;padding:9px 13px;border-radius:9px;cursor:pointer}
+button:hover,a:hover,.active{background:#efedff;color:#5141d8}
+label,.primary{background:#5446eb;color:white;position:relative;overflow:hidden}
+label:hover,.primary:hover{background:#4034bb;color:white}
+input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+label:focus-within{outline:3px solid #fdab34}
+main{width:92%;max-width:1370px;margin:32px auto}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.4px}
+h2{font-size:18px;letter-spacing:-.5px}p,small,.muted{color:#646d88}
+small{font-size:13px}select,article,.outline{background:white;border:1px solid #e3e6f0}
+article{padding:22px;border-radius:18px;min-width:0;box-shadow:0 3px 7px #25226a04;overflow-wrap:anywhere}
+.grid,.split{display:grid;gap:18px;margin:20px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,2fr) minmax(295px,1fr)}
+b{display:block;font-size:clamp(24px,2.3vw,34px);letter-spacing:-1px;margin:6px 0}
+.metric:first-child{background:linear-gradient(125deg,#4537d7,#705bfc);color:white}
+.metric:first-child p,.metric:first-child small{color:#f1efff}
+.badge{background:#e9e7ff;color:#5342cb;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.key{font-size:13px;color:#555d77}
+#source{overflow-wrap:anywhere}
+.ring{margin:20px auto;border-radius:50%;width:159px;height:159px;display:grid;place-items:center}
+.ring div{background:white;border-radius:50%;width:119px;height:119px;display:grid;text-align:center;align-content:center}
+.ring b{margin:0;font-size:26px}
+.list{padding:9px 0;border-bottom:1px solid #eef0f7}
+.up{color:#007c63}.down,#status{color:#b43454}
+#status:empty{display:none}
+#status{margin:12px 0}
+.chart{width:100%;display:block;margin-top:14px}
+.tip{background:#f5f5ff;padding:14px;border-radius:10px;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:12px 4px;border-bottom:1px solid #edf0f7}
+th{color:#646d88;font-weight:500}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}
+.scroll{overflow:auto}input[type=range]{width:100%;accent-color:#5446eb}
+footer{padding:18px 0;color:#646d88}
+@media(max-width:950px){nav{order:3;width:100%}.split{grid-template-columns:1fr}.grid{gap:9px}article{padding:15px}}
+@media(max-width:660px){.grid{grid-template-columns:1fr}nav,.tools{gap:2px}button,a,label,select{padding:8px;font-size:13px}main{margin-top:16px}.metric b{margin:0}.metric{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.metric small{width:100%}header{gap:6px}.brand{font-size:19px}table{font-size:12px}}
+@media print{header,.tools,footer,button,a,select{display:none}article{break-inside:avoid}*{print-color-adjust:exact}}
 </style>
-<header><strong>IntelliOps</strong><nav><a href="/sample.csv">Sample CSV</a>
-<button id="reset">Reset demo</button><label>Import CSV<input type="file" accept=".csv" id="file"></label></nav></header>
-<h1>Revenue outlook</h1>
-<p id="source">Loading sales…</p><p id="status" role="alert"></p>
-<main hidden>
-<section id="cards"></section>
-<article id="chart"><div class="row">Daily revenue · INR <span>Mint · Actual &nbsp; / &nbsp; Gold · Forecast</span></div>
-<svg viewBox="0 0 900 205" role="img" aria-label="Last 28 days and seven forecast days"></svg>
-<div class="row" id="dates"></div></article>
-<section><article><h2>Leading products</h2><div id="rank"></div></article>
-<article><h2>Next seven days</h2><div id="week"></div></article>
-<article><h2>Forecast check</h2><div id="model"></div>
-<p>Average absolute error per day on the last seven observed days. Lower wins. Ties go to the previous week.</p>
-<a id="export" download="forecast.csv">Download forecast ↓</a></article></section>
+<header><div class="brand"><span class="logo"><i></i><i></i><i></i></span>IntelliOps</div>
+<nav><button>Overview</button><button>Products</button><button>Forecast lab</button><button>Scenarios</button></nav>
+<div class="tools"><button id="reset">Reset demo</button><label>↑ Import CSV<input type="file" accept=".csv" id="file"></label></div></header>
+<main>
+<div class="row"><div><h1></h1><p id="source">Loading sales…</p></div>
+<div class="tools"><select aria-label="Reporting period" id="period"></select><button class="outline" onclick="window.print()">Print report</button><a class="primary" id="export" download="forecast.csv">↓ Forecast CSV</a></div></div>
+<div id="status" role="alert"></div>
+<div id="view"></div>
+<footer>CSV columns · date,product,revenue &nbsp; / &nbsp; 35–3,650 consecutive days · whole INR · 1 MB
+<a href="/sample.csv">Sample CSV</a><a href="/docs">API docs</a></footer>
 </main>
-<p>Use consecutive daily sales in whole rupees. Uploads are processed in memory. <a href="/docs">API docs</a></p>
 <script>
-const $ = selector => document.querySelector(selector)
-const money = n => '₹' + n.toLocaleString('en-IN')
-function row(parent, name, value) {
-  const line = document.createElement('div')
-  line.className = 'row'
-  line.textContent = name
-  const amount = document.createElement('span')
-  amount.textContent = money(value)
-  line.append(amount)
-  $(parent).append(line)
-}
-function render(d, name) {
-  const days = d.daily.slice(-28)
-  const points = days.concat(d.forecast)
-  const peak = Math.max(1, ...points.map(p => p[1]))
-  $('#source').textContent = name + '  ·  ' + d.daily[0][0] + ' — ' + days.at(-1)[0]
-  $('#cards').innerHTML = ''
-  const sum = a => a.reduce((s,p) => s+p[1],0)
-  for (const [title,n] of [['Total sales',d.total],['Last seven days',sum(days.slice(-7))],
-                           ['Next seven days · estimate',sum(d.forecast)]]) {
-    const card = document.createElement('article')
-    card.textContent = title
-    card.appendChild(document.createElement('b')).textContent = money(n)
-    $('#cards').append(card)
-  }
-  $('svg').innerHTML = points.map(([day,v],i) => {
-    const h = 180*v/peak
-    return '<rect rx="4" x="'+i*26+'" y="'+(195-h)+'" height="'+h+'" width="16" fill="'+
-      (i<28?'#58e2c2':'#ffc670')+'"><title>'+day+' · '+money(v)+'</title></rect>'
-  }).join('')
-  $('#dates').textContent = days[0][0]+'  →  '+points.at(-1)[0]+'    ·    Peak '+money(peak)
-  $('#rank').replaceChildren()
-  for (const [product,v] of d.products) {
-    row('#rank',product,v)
-    $('#rank').appendChild(document.createElement('i')).style.width = 100*v/(d.products[0][1]||1)+'%'
-  }
-  $('#week').replaceChildren()
-  d.forecast.forEach(p => row('#week',...p))
-  $('#model').textContent = 'Selected · '+d.selected
-  row('#model','Linear regression',d.regression)
-  row('#model','Previous week',d.seasonal)
-  $('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('date,forecast_inr\n'+d.forecast.join('\n'))
-  $('main').hidden = false
-}
+const $ = s => document.querySelector(s)
+const money = n => '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
 const local = location.protocol === 'file:'
 const iso = ms => new Date(ms).toISOString().slice(0,10)
 const dayMs = 86400000
@@ -98,7 +76,7 @@ const sampleCSV = ['date,product,revenue', ...amounts.map((amount,i) =>
 )].join('\n')
 
 if (local) {
-  const link = $('nav a')
+  const link = $('footer a')
   link.download = 'sales.csv'
   link.href = URL.createObjectURL(new Blob([sampleCSV], {type:'text/csv'}))
   $('a[href="/docs"]').replaceWith('Offline mode · Files stay on this device.')
@@ -131,7 +109,7 @@ function predict(values) {
 function analyse(csv) {
   const lines = csv.trim().split(/\r?\n/)
   if (lines.shift() !== 'date,product,revenue') throw Error('Use the header date,product,revenue.')
-  const dates = new Map(), totals = new Map()
+  const dates = new Map(), breakdown = []
   lines.forEach((line,i) => {
     if (!line) return
     const match = line.match(/^(\d{4}-\d{2}-\d{2}),(?:"((?:[^"]|"")*)"|([^",]*)),(\d+)$/)
@@ -142,7 +120,7 @@ function analyse(csv) {
       throw Error('Check date, product and whole rupees on line '+(i+2)+'.')
     }
     dates.set(date,(dates.get(date)||0)+Number(amount))
-    totals.set(product,(totals.get(product)||0)+Number(amount))
+    breakdown.push([date,product,+amount])
   })
   const daily = [...dates].sort(([a],[b]) => a.localeCompare(b))
   const n = daily.length
@@ -150,16 +128,166 @@ function analyse(csv) {
   if (n<35 || n>3650 || end-Date.parse(daily[0][0]) !== (n-1)*dayMs)
     throw Error('Provide 35 to 3,650 consecutive days. Include zero-sales days.')
   const values = daily.map(p => p[1])
-  const train = values.slice(0,-7)
-  const mae = estimates => Number((estimates.reduce((s,v,i) =>
-    s+Math.abs(v-values[n-7+i]),0)/7).toFixed(2))
-  const regression = mae(predict(train)), seasonal = mae(train.slice(-7))
-  const wins = regression < seasonal
-  return {daily, regression, seasonal, total:values.reduce((a,b)=>a+b,0),
-    products:[...totals].sort((a,b)=>b[1]-a[1]).slice(0,5),
+
+  const folds = []
+  for(let w=Math.min(9,Math.floor((n-21)/7));w>0;w--){
+    const cut=n-7*w
+    const train=values.slice(0,cut)
+    const error=est=>est.reduce((sum,v,i)=>sum+Math.abs(v-values[cut+i]),0)
+    folds.push({start:daily[cut][0], regression:error(predict(train)), seasonal:error(train.slice(-7))})
+  }
+  const score=k=>Number((folds.slice(0,-1).reduce((s,f)=>s+f[k],0)/(7*(folds.length-1))).toFixed(2))
+  const regression=score('regression'), seasonal=score('seasonal')
+  const wins=regression<seasonal
+  return {daily,breakdown,folds,regression,seasonal,
     selected:wins?'Linear regression':'Previous week',
     forecast:(wins?predict(values):values.slice(-7)).map((v,i)=>[iso(end+(i+1)*dayMs),v])}
 }
+
+const colors=['#6153ed','#18b6a5','#ffac50','#e478ab','#84a7f8','#c7c9df']
+const sum=rows=>rows.reduce((s,r)=>s+r[1],0)
+const dateLabel=d=>new Date(d).toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'})
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const dot=color=>'<span class="dot" style="background:'+color+'"></span>'
+const change=(a,b)=>b?((a-b)*100/b).toFixed(1)+'%':a?'New':'0%'
+const metric=(name,v,info)=>`<article class="metric"><p>${name}</p><b>${v}</b><small>${info}</small></article>`
+const table=(cols,rows)=>`<div class="scroll"><table><thead><tr>${cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead>
+<tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+
+function trend(actual,forecast){
+  const pts=actual.concat(forecast)
+  const w=window.innerWidth<660?360:740
+  const high=Math.max(1,...pts.map(p=>p[1]))
+  const low=Math.floor(Math.min(...pts.map(p=>p[1]))*.85)
+  const x=i=>60+(w-82)*i/(pts.length-1)
+  const y=v=>235-(v-low)*205/(high-low)
+  const path=pts.map(([,v],i)=>x(i)+','+y(v))
+  const split=actual.length-1
+  let svg='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#6753fa" stop-opacity=".28"/><stop offset="1" stop-color="#6753fa" stop-opacity=".01"/></linearGradient></defs>'
+  svg+=`<rect x="${x(split)}" y="18" width="${x(pts.length-1)-x(split)}" height="217" fill="#effbf9"/>`
+  for(let i=0;i<=4;i++){
+    const v=Math.round(low+(high-low)*i/4)
+    svg+=`<path d="M60 ${y(v)} H${w-18}" stroke="#e7e8f2" stroke-dasharray="4 4"/><text x="53" y="${y(v)+4}" text-anchor="end">${Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1}).format(v)}</text>`
+  }
+  svg+=`<polygon fill="url(#fade)" points="60,235 ${path.slice(0,split+1).join(' ')} ${x(split)},235"/>
+  <polyline fill="none" stroke="#6052ed" stroke-width="3" stroke-linejoin="round" points="${path.slice(0,split+1).join(' ')}"/>
+  <polyline fill="none" stroke="#0da893" stroke-width="3" stroke-dasharray="6 4" points="${path.slice(split).join(' ')}"/>`
+  pts.forEach(([date,v],i)=>{
+    if(i%Math.ceil(pts.length/(w<500?4:7))===0 || i===pts.length-1 && pts.length%7===0 && w>500)
+      svg+=`<text x="${x(i)}" y="259" text-anchor="middle">${dateLabel(date)}</text>`
+    svg+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i>=split?4:2}" fill="${i>split?'#0da893':'#6052ed'}"><title>${date} · ${money(v)}</title></circle>`
+  })
+  return `<svg role="img" aria-label="Daily revenue and seven forecast days in INR" class="chart" viewBox="0 0 ${w} 275" font-size="12" fill="#69718b">${svg}</svg>`
+}
+
+let data,source,page=0
+const tabs=[...document.querySelectorAll('nav button')]
+function render(d,name){
+  data=d
+  source=name
+  $('#period').innerHTML=[7,14,28,56,90].filter(n=>n*2<=d.daily.length)
+    .map(n=>`<option value="${n}">Last ${n} days</option>`).join('')
+  $('#period').value=d.daily.length>=56?28:14
+  $('#export').href='data:text/csv;charset=utf-8,'+encodeURIComponent('date,forecast_inr\n'+d.forecast.join('\n'))
+  show(0)
+}
+
+function show(index){
+  if(!data)return
+  page=index
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===page))
+  const d=data, n=+$('#period').value, recent=d.daily.slice(-n)
+  const total=sum(recent), previous=sum(d.daily.slice(-2*n,-n))
+  const next=sum(d.forecast), last=sum(d.daily.slice(-7))
+  const view=$('#view')
+  $('#period').hidden=page>1
+  $('h1').textContent=['Revenue overview','Product performance','Forecast lab','Scenario planner'][page]
+  $('#source').textContent=source+'   /   '+(page<2?recent[0][0]:d.daily[0][0])+' — '+recent.at(-1)[0]
+  const map=new Map()
+  for(const [date,product,v] of d.breakdown){
+    if(date<d.daily.at(-2*n)[0])continue
+    if(!map.has(product))map.set(product,[safe(product),0,0])
+    map.get(product)[date>=recent[0][0]?1:2]+=v
+  }
+  const products=[...map.values()].sort((a,b)=>b[1]-a[1])
+  const drivers=products.map(([p,a,b])=>[p,a,b,a-b]).sort((a,b)=>Math.abs(b[3])-Math.abs(a[3]))
+  const [leader,,,delta]=drivers[0]
+  const detail=rows=>table(['Product','Revenue','Previous','Change'],rows.map(([p,a,b,v])=>
+    [p,money(a),money(b),`<span class="${v<0?'down':'up'}">${v>0?'+':''}${money(v)}</span>`]))
+  if(page===1){
+    view.innerHTML=`<article style="margin-top:20px"><h2>What changed?</h2>
+    <p>Sorted by absolute contribution to the ${money(total-previous)} net change. Missing product days count as zero.</p>
+    <br><input id="search" type="search" placeholder="Search products" aria-label="Search products" style="padding:10px;border:1px solid #ddd;border-radius:8px">
+    <div id="results"></div></article>`
+    const search=$('#search')
+    search.oninput=()=>{
+      const matches=drivers.filter(r=>r[0].toLowerCase().includes(safe(search.value.toLowerCase())))
+      $('#results').innerHTML=detail(matches.slice(0,100))+'<p>Showing '+Math.min(100,matches.length)+' of '+matches.length+'</p>'
+    }
+    search.oninput()
+    return
+  }
+  if(page===2){
+    const test=d.folds.at(-1), key=d.selected==='Previous week'?'seasonal':'regression'
+    view.innerHTML=`<div class="grid">${metric('Selected model',d.selected,'Lowest average daily error before holdout')}
+    ${metric('Final week · daily error',money(Math.round(test[key]*100/7)/100),'Model choice frozen before this week')}
+    ${metric('Next 7 days',money(next),'Refit using all '+d.daily.length+' days')}</div>
+    <div class="split"><article><h2>Weekly backtest</h2><p>Mean absolute error per day in INR. Lower is better.</p>
+    ${table(['Week starting','Regression','Previous week'],d.folds.map(f=>[f.start+(f===test?' · Test':''),...[f.regression,f.seasonal].map(x=>money(Math.round(x*100/7)/100))]))}
+    <div class="tip">Selection average · Regression ${money(d.regression)} versus previous week ${money(d.seasonal)}. Each trial uses only earlier days. Regression fits a trend and weekday effects. Ties favor repeating the prior week.</div></article>
+    <article><h2>Daily forecast</h2>${table(['Day','Estimate'],d.forecast.map(([day,v])=>[dateLabel(day),money(v)]))}
+    <p>One test week gives limited evidence. Promotions and holidays are unmodeled.</p></article></div>`
+    return
+  }
+
+  if(page===3){
+    view.innerHTML=`<div class="split"><article><h2>Price and volume</h2>
+    <p>Set independent assumptions for the next seven days. This calculation does not estimate how customers respond to prices.</p>
+    ${['Price','Units sold'].map((s,i)=>`<div class="row" style="margin-top:28px">${s}<output></output></div>
+    <input aria-label="${s}" type="range" min="-50" max="50" value="0">`).join('')}
+    <button class="outline" id="clear">Reset assumptions</button></article>
+    <article><p>Scenario revenue</p><b id="scenario"></b><div id="difference"></div>
+    <div class="tip">Base forecast · ${money(next)}<br>Revenue = base × price factor × volume factor</div></article></div>`
+    const sliders=[...view.querySelectorAll('input')]
+    function update(){
+      const value=Math.round(sliders.reduce((v,s)=>{
+        s.previousElementSibling.querySelector('output').textContent=s.value+'%'
+        return v*(1+s.value/100)
+      },next))
+      $('#scenario').textContent=money(value)
+      $('#difference').textContent=money(value-next)+' vs base'
+    }
+    sliders.forEach(s=>s.oninput=update)
+    $('#clear').onclick=()=>{sliders.forEach(s=>s.value=0);update()}
+    update()
+    return
+  }
+  const mix=products.filter(r=>r[1]>0).slice(0,5)
+  const other=total-sum(mix)
+  if(other)mix.push(['Other products',other])
+  let pct=0
+  const stops=mix.map(([,v],i)=>{
+    const start=pct
+    pct+=100*v/total
+    return colors[i]+' '+start+'% '+pct+'%'
+  })
+  view.innerHTML=`<div class="grid">
+  ${metric('Total revenue',money(total),change(total,previous)+' vs previous '+n+' days')}
+  ${metric('Daily average',money(Math.round(total/n)),'Peak day · '+dateLabel(recent.reduce((a,b)=>a[1]>=b[1]?a:b)[0]))}
+  ${metric('7-day forecast',money(next),change(next,last)+' vs last 7 days')}</div>
+  <div class="split"><article><div class="row"><h2>Revenue trend</h2><div class="key"><span>${dot(colors[0])}Actual</span><span>${dot(colors[1])}Forecast</span></div></div>
+  ${trend(recent,d.forecast)}
+  <div class="row"><small>Daily revenue · INR</small><button class="active" id="lab">${d.selected} →</button></div></article>
+  <article><h2>Revenue mix</h2><div class="ring" style="background:${total?'conic-gradient('+stops.join(',')+')':'#eee'}"><div><b>${mix.length?Math.round(100*mix[0][1]/total):0}%</b><small>Top product</small></div></div>
+  ${mix.map(([p,v],i)=>`<div class="row list"><span>${dot(colors[i])}${p}</span><strong>${money(v)}</strong></div>`).join('')}</article></div>
+  <article><div class="row"><h2>Revenue drivers</h2><button id="all">All products →</button></div>
+  <p>${delta?leader+' had the largest shift, '+(delta>0?'up ':'down ')+money(Math.abs(delta))+' over the previous period.':'No product changed revenue.'}</p>
+  ${detail(drivers.slice(0,5))}</article>`
+  $('#lab').onclick=()=>show(2)
+  $('#all').onclick=()=>show(1)
+}
+tabs.forEach((t,i)=>t.onclick=()=>show(i))
+$('#period').onchange=()=>show(page)
 async function load(file) {
   $('#status').textContent = ''
   $('#file').disabled = $('#reset').disabled = true

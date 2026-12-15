@@ -30,15 +30,28 @@ date,product,revenue
 
 The excerpt shows the required column order. Supply 35–3,650 consecutive dates, including zero-sales days. Use whole rupees from 0 to 1 billion per row. All rows count toward sales, so remove accidental duplicates before importing. A temporary SQLite database aggregates each request and closes after the query.
 
-## Reading the comparison
+## Investigate the sample
 
-The last seven dates are held out. Linear regression uses elapsed days and six weekly indicators. The seasonal baseline copies the preceding seven daily totals. Both are scored by mean absolute error in rupees. If regression wins, it is refitted on all dates. Predictions are rounded and clipped at zero.
+1. **Overview** compares the latest 28 days with the preceding 28. Revenue reached ₹4,42,196, up 7.7%. Change the period to see whether the direction holds.
+2. **Products** ranks the changes by absolute size. Displays rose from ₹2,02,990 to ₹2,14,772, contributing ₹11,782. This is an accounting breakdown. The data cannot tell us why demand changed. A missing product on a reported day counts as zero.
+3. **Forecast lab** compares trend plus weekday effects against repeating last week. The sample selects regression and forecasts ₹1,15,119 over the next seven days.
+4. **Scenarios** applies independent price and volume factors to that forecast. For a 10% discount, break-even unit growth is 1/0.9 − 1, or 11.11%. Try 11% and 12% to see the crossover. This tests assumptions, without inferring price elasticity or profit.
 
-| Synthetic demo | Daily MAE |
+## Forecast evaluation
+
+Each fold trains on a growing historical prefix of at least 21 days and predicts seven unseen dates. Up to eight non-overlapping weeks determine the winning model by mean absolute error in rupees per day. Ties favor the seasonal baseline. The last week is excluded from selection. The winner then uses all available observations for the next forecast.
+
+| Synthetic demo · final week | Daily MAE |
 | --- | ---: |
 | Linear regression | ₹373.71 |
 | Previous week | ₹659.43 |
 
-One week is a selection window, not an independent performance estimate. The demo includes a linear trend and weekend lift, which favor regression. Promotions and holidays are absent. A useful next experiment is rolling evaluation over multiple cutoffs on real orders.
+The generated trend and weekend lift favor regression. A single final week says little about performance through promotions, holidays or structural changes. Test on your own orders before using estimates for planning.
 
-This version is a local, single-user application without authentication. Keep it on localhost.
+## Architecture and tests
+
+The offline page uses weekday centering to fit a common slope and seven intercepts. The API uses scikit-learn with weekday indicators and aggregates sales in SQLite. Floating-point rounding near half rupees can differ. Both paths discard uploaded records when the session or request ends.
+
+Run `python -m unittest -v` for API and forecasting tests. For the offline browser checks, install Node.js, run `npm install --no-save playwright`, then `npx playwright install chromium` and `node browser-test.cjs`. Set `BROWSER_CHANNEL=chrome` to use an existing Chrome installation.
+
+Keep the single-user API on localhost. There is no authentication or persistent storage.
