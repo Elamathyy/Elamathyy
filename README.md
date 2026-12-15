@@ -4,25 +4,21 @@
 
 I build tools for exploring data and checking how well predictions hold up. I’m looking for an entry-level role where I can work on models, analysis or the software people use to make decisions.
 
-## [IntelliOps](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops) · Forecasting demand a week ahead
+## [IntelliOps](https://github.com/Elamathyy/intelliops) · Can a planner beat last week’s forecast?
 
-Can a planner beat last week’s rental counts without knowing next week’s weather?
+[Live dashboard](https://intelliops-elamathy.reflectivebuttercup1.chatgpt.site) · [Source and methodology](https://github.com/Elamathyy/intelliops) · [90-second walkthrough](https://github.com/Elamathyy/intelliops/blob/main/demo.mp4)
 
-Across **52 weeks** of Washington, DC bike rentals, Ridge regression reduced mean absolute error by **17.9%** compared with repeating the previous week. It won 36 weeks. The dashboard opens the study at the largest miss so you can see exactly where the model struggled.
+I compared five ways to predict daily bike rentals across **52 weekly forecasts**. Ridge reduced mean absolute error by **17.0%** against repeating last week. Its advantage over a four-week average was much smaller and statistically uncertain.
 
-[Download the offline dashboard](https://github.com/Elamathyy/Elamathyy/raw/refs/heads/main/projects/intelliops/index.html) · [Read the study](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops#bike-demand-study) · [Inspect the model](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/benchmark.py)
+Open **Bike demand** to inspect the biggest miss. On 29 October, Ridge predicted 6,231 rentals and the system recorded 22.
 
-Open the downloaded HTML file and choose **Bike demand**. The other tabs use synthetic retail data or a CSV you supply.
+[![Weekly error comparison and daily forecast replay](https://raw.githubusercontent.com/Elamathyy/intelliops/main/demand.png)](https://intelliops-elamathy.reflectivebuttercup1.chatgpt.site)
 
-[![IntelliOps weekly comparison, with the worst daily error and its underlying predictions](https://github.com/Elamathyy/Elamathyy/raw/refs/heads/main/projects/intelliops/demand.png)](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops)
-
-### Explore the implementation
-
-| Area | What to look for |
-| --- | --- |
-| Machine learning | [How the tests check for future data leakage](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/test_benchmark.py) |
-| Data analysis | [SQL aggregation and revenue comparisons](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/app.py) |
-| Software engineering | [Browser tests for CSV import, exports and mobile layouts](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/browser-test.cjs) |
+| Area | Evidence |
+|---|---|
+| Machine learning | [2011 model selection, rolling forecasts and interval coverage](https://github.com/Elamathyy/intelliops/blob/main/benchmark.py) |
+| Data analysis | [UK retail results](https://github.com/Elamathyy/intelliops/blob/main/retail-results.csv) and [SQLite window functions](https://github.com/Elamathyy/intelliops/blob/main/ingest.py) |
+| Software engineering | [FastAPI](https://github.com/Elamathyy/intelliops/blob/main/app.py), [browser and API checks](https://github.com/Elamathyy/intelliops/blob/main/browser-test.cjs) and [CI](https://github.com/Elamathyy/intelliops/actions) |
 
 ## More projects
 
