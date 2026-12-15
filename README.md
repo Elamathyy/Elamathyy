@@ -6,13 +6,13 @@ I build tools for exploring data and checking how well predictions hold up. I’
 
 ## [IntelliOps](https://github.com/Elamathyy/intelliops) · Can a planner beat last week’s forecast?
 
-[Live dashboard](https://intelliops-elamathy.reflectivebuttercup1.chatgpt.site) · [Source and methodology](https://github.com/Elamathyy/intelliops) · [90-second walkthrough](https://github.com/Elamathyy/intelliops/blob/main/demo.mp4)
+[Live dashboard](https://intelliops-elamathy.onrender.com) · [Source and methodology](https://github.com/Elamathyy/intelliops) · [90-second walkthrough](https://github.com/Elamathyy/intelliops/blob/main/demo.mp4)
 
 I compared five ways to predict daily bike rentals across **52 weekly forecasts**. Ridge reduced mean absolute error by **17.0%** against repeating last week. Its advantage over a four-week average was much smaller and statistically uncertain.
 
 Open **Bike demand** to inspect the biggest miss. On 29 October, Ridge predicted 6,231 rentals and the system recorded 22.
 
-[![Weekly error comparison and daily forecast replay](https://raw.githubusercontent.com/Elamathyy/intelliops/main/demand.png)](https://intelliops-elamathy.reflectivebuttercup1.chatgpt.site)
+[![Weekly error comparison and daily forecast replay](https://raw.githubusercontent.com/Elamathyy/intelliops/main/demand.png)](https://intelliops-elamathy.onrender.com)
 
 | Area | Evidence |
 |---|---|
