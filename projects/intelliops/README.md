@@ -4,6 +4,8 @@ Would a simple trend model forecast next week's sales better than repeating this
 
 ## Run locally
 
+Double-click **index.html** for the offline dashboard. Sample data, CSV import, weekly regression and forecast export run entirely in the browser. Use one record per line with unquoted ISO dates and whole rupees. For the Python API and SQLite analysis, follow the steps below.
+
 From this directory with Python 3.11, create a virtual environment and activate it. On Windows PowerShell, run the following commands.
 
 ```powershell
