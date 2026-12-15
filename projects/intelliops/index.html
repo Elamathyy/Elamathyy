@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntelliOps · Revenue</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f6f7;color:#152e39;font:15px/1.55 system-ui;margin:auto;padding:4vw;max-width:1160px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+strong{font-size:22px;letter-spacing:-1px}
+strong:before{content:'◩';color:#008274;margin-right:9px}
+button,label,a{font:inherit;color:#06665c;cursor:pointer}
+button{border:none;background:none}
+label{background:#075c56;color:white;padding:10px 18px;border-radius:9px;position:relative}
+input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+label:focus-within{outline:3px solid orange}
+h1{letter-spacing:-1.7px;font-size:clamp(28px,4vw,42px);margin:42px 0 0}
+p,small{color:#516875}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+article{background:white;border:1px solid #dfe7eb;padding:22px;border-radius:16px;min-width:0;overflow-wrap:anywhere}
+b{display:block;font-size:27px;letter-spacing:-1px}
+h2{font-size:17px;margin:0 0 12px}
+#chart{margin:16px 0;background:#102f39;color:white}
+svg{width:100%;display:block;margin:18px 0}
+i{display:block;height:7px;border-radius:5px;background:#15a893;margin:6px 0 14px}
+#status{color:#ae3425}
+</style>
+<header><strong>IntelliOps</strong><nav><a href="/sample.csv">Sample CSV</a>
+<button id="reset">Reset demo</button><label>Import CSV<input type="file" accept=".csv" id="file"></label></nav></header>
+<h1>Revenue outlook</h1>
+<p id="source">Loading sales…</p><p id="status" role="alert"></p>
+<main hidden>
+<section id="cards"></section>
+<article id="chart"><div class="row">Daily revenue · INR <span>Mint · Actual &nbsp; / &nbsp; Gold · Forecast</span></div>
+<svg viewBox="0 0 900 205" role="img" aria-label="Last 28 days and seven forecast days"></svg>
+<div class="row" id="dates"></div></article>
+<section><article><h2>Leading products</h2><div id="rank"></div></article>
+<article><h2>Next seven days</h2><div id="week"></div></article>
+<article><h2>Forecast check</h2><div id="model"></div>
+<p>Average absolute error per day on the last seven observed days. Lower wins. Ties go to the previous week.</p>
+<a id="export" download="forecast.csv">Download forecast ↓</a></article></section>
+</main>
+<p>Use consecutive daily sales in whole rupees. Uploads are processed in memory. <a href="/docs">API docs</a></p>
+<script>
+const $ = selector => document.querySelector(selector)
+const money = n => '₹' + n.toLocaleString('en-IN')
+function row(parent, name, value) {
+  const line = document.createElement('div')
+  line.className = 'row'
+  line.textContent = name
+  const amount = document.createElement('span')
+  amount.textContent = money(value)
+  line.append(amount)
+  $(parent).append(line)
+}
+function render(d, name) {
+  const days = d.daily.slice(-28)
+  const points = days.concat(d.forecast)
+  const peak = Math.max(1, ...points.map(p => p[1]))
+  $('#source').textContent = name + '  ·  ' + d.daily[0][0] + ' — ' + days.at(-1)[0]
+  $('#cards').innerHTML = ''
+  const sum = a => a.reduce((s,p) => s+p[1],0)
+  for (const [title,n] of [['Total sales',d.total],['Last seven days',sum(days.slice(-7))],
+                           ['Next seven days · estimate',sum(d.forecast)]]) {
+    const card = document.createElement('article')
+    card.textContent = title
+    card.appendChild(document.createElement('b')).textContent = money(n)
+    $('#cards').append(card)
+  }
+  $('svg').innerHTML = points.map(([day,v],i) => {
+    const h = 180*v/peak
+    return '<rect rx="4" x="'+i*26+'" y="'+(195-h)+'" height="'+h+'" width="16" fill="'+
+      (i<28?'#58e2c2':'#ffc670')+'"><title>'+day+' · '+money(v)+'</title></rect>'
+  }).join('')
+  $('#dates').textContent = days[0][0]+'  →  '+points.at(-1)[0]+'    ·    Peak '+money(peak)
+  $('#rank').replaceChildren()
+  for (const [product,v] of d.products) {
+    row('#rank',product,v)
+    $('#rank').appendChild(document.createElement('i')).style.width = 100*v/(d.products[0][1]||1)+'%'
+  }
+  $('#week').replaceChildren()
+  d.forecast.forEach(p => row('#week',...p))
+  $('#model').textContent = 'Selected · '+d.selected
+  row('#model','Linear regression',d.regression)
+  row('#model','Previous week',d.seasonal)
+  $('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('date,forecast_inr\n'+d.forecast.join('\n'))
+  $('main').hidden = false
+}
+async function load(file) {
+  $('#status').textContent = ''
+  $('#file').disabled = $('#reset').disabled = true
+  try {
+    const res = file ? await fetch('/analyse',{method:'POST',body:file}) : await fetch('/demo')
+    const data = await res.json()
+    if (!res.ok) throw Error(data.detail)
+    render(data,file ? file.name : 'Synthetic retail data')
+  } catch (error) {
+    $('#status').textContent = error.message
+    if ($('main').hidden) $('#source').textContent = 'No data loaded'
+  } finally {
+    $('#file').value = ''
+    $('#file').disabled = $('#reset').disabled = false
+  }
+}
+$('#file').onchange = e => load(e.target.files[0])
+$('#reset').onclick = () => load()
+load()
+</script>
+</html>
