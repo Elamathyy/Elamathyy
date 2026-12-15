@@ -86,10 +86,88 @@ function render(d, name) {
   $('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('date,forecast_inr\n'+d.forecast.join('\n'))
   $('main').hidden = false
 }
+const local = location.protocol === 'file:'
+const iso = ms => new Date(ms).toISOString().slice(0,10)
+const dayMs = 86400000
+
+// Same seeded retail series as sample() in app.py, ordered by day then product.
+const amounts = [2778,5501,1713,3063,5919,1447,3883,7690,2452,4895,7450,2351,2659,5689,1645,3086,6544,2442,2676,6671,1629,3750,6393,1685,3565,6752,1815,3771,6984,3223,4466,7239,2688,3122,6271,1491,2883,6372,1492,3441,6310,2542,3259,5706,2258,3828,5885,2105,4003,7872,3042,5141,8020,3194,3948,6059,1508,2871,6144,1970,2953,6166,1596,3580,6271,2330,3561,6047,2172,4653,7255,3072,4084,8085,3838,3200,6843,1951,3196,6708,2239,3426,6914,1923,3550,5900,1955,2963,6444,2319,4558,7045,3042,5183,7566,3057,3956,6644,2473,3238,6388,1831,3463,7007,2661,3508,7067,2447,4177,6699,2323,4543,7277,3737,5116,7192,2802,3242,6231,2903,3357,6794,2851,3172,6730,2423,4274,6912,2737,3580,7099,1689,4412,8177,3324,4886,7318,3391,3992,6325,2631,3120,6553,2739,3491,7065,1943,4418,6649,2777,4397,6457,2063,5027,7492,3966,5360,7175,4100,3849,7086,1825,3427,6841,2427,3700,6228,2303,4383,6283,1997,4229,6275,2924,4603,7508,3919,5483,7596,3500,4350,7412,2736,3715,7286,2293,3932,7011,2658,4203,7265,2830,3565,6725,2378,4561,8022,3073,5646,8476,3513,4559,6705,1968,3511,7558,2086,3846,6416,2042,4066,6435,3042,3889,6872,2996,4952,8518,3384,5695,8606,4094,3935,7306,2871,3839,6543,2248,4344,7087,2929,4315,7330,2184,3687,6510,2910,5292,7721,3707,5002,7899,4308,4440,6709,2986,3909,7004,3081,4057,6600,3053,4685,6658,2261,4677,6500,2361,5166,7922,4114,5688,8579,3731,4427,6626,2543,4394,6522,3017,4173,7461,2814,4508,7680,3238,3971,6942,2861,5211,7785,4552,5888,7802,4020,3807,6692,3486,4678,7631,3389,4036,6730,3354,3890,7006,2466,4956,6777,2819,5676,7995,4616,5366,8947,4679,3855,7942,2541,4644,7881,3543,4868,7345,2932,4228,7353,2898,4365,7532,2690,5548,8770,4181,5094,7865,4484,5130,7911,2662,4020,7871,2906,4918,7325,2753,4608,6934,2994,4662,7389,2829,5915,9030,4237,6282,9013,3646,5077,7455,2754,4229,7395,2790,4185,7999,2884,4535,7455,3816]
+const sampleCSV = ['date,product,revenue', ...amounts.map((amount,i) =>
+  [iso(Date.UTC(2026,0,1) + Math.floor(i/3)*dayMs),
+   ['Audio','Displays','Keyboards'][i%3],amount].join(',')
+)].join('\n')
+
+if (local) {
+  const link = $('nav a')
+  link.download = 'sales.csv'
+  link.href = URL.createObjectURL(new Blob([sampleCSV], {type:'text/csv'}))
+  $('a[href="/docs"]').replaceWith('Offline mode · Files stay on this device.')
+}
+
+// Removing each weekday's mean gives the trend coefficient of a
+// regression with a separate intercept for each day of the week.
+function predict(values) {
+  const groups = Array.from({length:7}, () => ({x:0,y:0,n:0}))
+  values.forEach((y,x) => {
+    const g = groups[x%7]
+    g.x += x
+    g.y += y
+    g.n++
+  })
+  let xy = 0, xx = 0
+  values.forEach((y,x) => {
+    const g = groups[x%7]
+    const dx = x - g.x/g.n
+    xy += dx*(y - g.y/g.n)
+    xx += dx*dx
+  })
+  return groups.map((_,i) => {
+    const x = values.length+i
+    const g = groups[x%7]
+    return Math.max(0, Math.round(g.y/g.n + xy/xx*(x-g.x/g.n)))
+  })
+}
+
+function analyse(csv) {
+  const lines = csv.trim().split(/\r?\n/)
+  if (lines.shift() !== 'date,product,revenue') throw Error('Use the header date,product,revenue.')
+  const dates = new Map(), totals = new Map()
+  lines.forEach((line,i) => {
+    if (!line) return
+    const match = line.match(/^(\d{4}-\d{2}-\d{2}),(?:"((?:[^"]|"")*)"|([^",]*)),(\d+)$/)
+    const [,date,quoted,plain,amount] = match || []
+    const product = (quoted ?? plain ?? '').replaceAll('""','"').trim()
+    if (!product || product.length>80 || +amount>1e9 || !Number.isFinite(Date.parse(date)) ||
+        iso(Date.parse(date))!==date || date<'0001' || date>='9999') {
+      throw Error('Check date, product and whole rupees on line '+(i+2)+'.')
+    }
+    dates.set(date,(dates.get(date)||0)+Number(amount))
+    totals.set(product,(totals.get(product)||0)+Number(amount))
+  })
+  const daily = [...dates].sort(([a],[b]) => a.localeCompare(b))
+  const n = daily.length
+  const end = Date.parse(daily.at(-1)?.[0])
+  if (n<35 || n>3650 || end-Date.parse(daily[0][0]) !== (n-1)*dayMs)
+    throw Error('Provide 35 to 3,650 consecutive days. Include zero-sales days.')
+  const values = daily.map(p => p[1])
+  const train = values.slice(0,-7)
+  const mae = estimates => Number((estimates.reduce((s,v,i) =>
+    s+Math.abs(v-values[n-7+i]),0)/7).toFixed(2))
+  const regression = mae(predict(train)), seasonal = mae(train.slice(-7))
+  const wins = regression < seasonal
+  return {daily, regression, seasonal, total:values.reduce((a,b)=>a+b,0),
+    products:[...totals].sort((a,b)=>b[1]-a[1]).slice(0,5),
+    selected:wins?'Linear regression':'Previous week',
+    forecast:(wins?predict(values):values.slice(-7)).map((v,i)=>[iso(end+(i+1)*dayMs),v])}
+}
 async function load(file) {
   $('#status').textContent = ''
   $('#file').disabled = $('#reset').disabled = true
   try {
+    if (local) {
+      if (file?.size > 1000000) throw Error('CSV exceeds 1 MB.')
+      return render(analyse(file ? await file.text() : sampleCSV),file?.name || 'Synthetic retail data')
+    }
     const res = file ? await fetch('/analyse',{method:'POST',body:file}) : await fetch('/demo')
     const data = await res.json()
     if (!res.ok) throw Error(data.detail)
