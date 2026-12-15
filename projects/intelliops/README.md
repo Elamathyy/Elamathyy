@@ -1,4 +1,29 @@
-# IntelliOps AI
+# IntelliOps · Demand forecasting and retail analysis
+
+[Download the self-contained dashboard](https://github.com/Elamathyy/Elamathyy/raw/refs/heads/main/projects/intelliops/index.html) and open it in a browser. Choose **Bike demand** for historical rental data. The separate retail workspace uses synthetic sales until you import a CSV.
+
+## Bike demand study
+
+A planner makes seven daily forecasts at once. Would a model using past demand and a calendar beat copying last week? In a replay of 3 January through 31 December 2012, Ridge won **36 of 52 weeks**.
+
+| Method | Mean absolute error, rentals/day | Total absolute error / total rentals |
+| --- | ---: | ---: |
+| Previous week | 1,110.52 | 19.76% |
+| Ridge regression | 912.29 | 16.24% |
+
+The relative reduction in mean absolute error was **17.9%**. This is a historical comparison on one system. It does not measure savings, stock availability or future accuracy.
+
+![Weekly error comparison and daily replay](demand.png)
+
+**Inspect a failure.** On October 29 the system recorded 22 rentals. Ridge forecast 6,252 and the baseline forecast 7,058. Neither model sees disruptions. A planner should review service interruptions before applying a normal weekly forecast. The counts alone do not establish the cause.
+
+**Evaluation design.** Start with 367 daily observations. Every seven days, refit a standard scaler and Ridge model (alpha 10) on the expanding history. Features include trend, weekday, holiday, annual sine and cosine, lags of 7 to 28 days at weekly intervals and a trailing mean ending seven days before the target. No observed future weather or within-week counts are supplied. The first 28 observations provide lag history. Predictions are rounded to nonnegative counts. Choose a 13-week window to inspect changes over time. The results download includes all 364 days.
+
+**Reproduce.** After installing the requirements below, run `python benchmark.py` to download the source, verify the archive checksum and rebuild the embedded records. Alternatively supply a downloaded ZIP as the first argument. Run `python -m unittest -v` afterward. The offline view reads the precomputed predictions and calculates window metrics locally.
+
+**Data credit.** Hadi Fanaee-T, [Bike Sharing](https://doi.org/10.24432/C5W894), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The study extracts dates, holidays and daily rental totals from day.csv and adds model forecasts. No UCI data is used in the retail demo.
+
+## Retail workspace
 
 Would a simple trend model forecast next week's sales better than repeating this week's numbers? Import a sales CSV to compare both approaches, inspect the leading products and download seven daily estimates.
 

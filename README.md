@@ -1,21 +1,32 @@
 # Elamathy
 
-I’m interested in AI engineering, data analysis and software development. I like building tools that make it easy to check a model’s predictions against a simple baseline.
+**AI engineering · Data analytics · Software development**
 
-## Featured project
+I build tools for exploring data and checking how well predictions hold up. I’m looking for an entry-level role where I can work on models, analysis or the software people use to make decisions.
 
-### [IntelliOps AI](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops)
+## [IntelliOps](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops) · Forecasting demand a week ahead
 
-**Can a trend model beat last week’s sales as a forecast?**
+Can a planner beat last week’s rental counts without knowing next week’s weather?
 
-The dashboard compares both approaches on the same seven days. You can import a CSV, explore revenue by product and export a forecast for the week ahead.
+Across **52 weeks** of Washington, DC bike rentals, Ridge regression reduced mean absolute error by **17.9%** compared with repeating the previous week. It won 36 weeks. The dashboard opens the study at the largest miss so you can see exactly where the model struggled.
 
-| Area | Implementation |
+[Download the offline dashboard](https://github.com/Elamathyy/Elamathyy/raw/refs/heads/main/projects/intelliops/index.html) · [Read the study](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops#bike-demand-study) · [Inspect the model](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/benchmark.py)
+
+Open the downloaded HTML file and choose **Bike demand**. The other tabs use synthetic retail data or a CSV you supply.
+
+[![IntelliOps weekly comparison, with the worst daily error and its underlying predictions](https://github.com/Elamathyy/Elamathyy/raw/refs/heads/main/projects/intelliops/demand.png)](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops)
+
+### Explore the implementation
+
+| Area | What to look for |
 | --- | --- |
-| Machine learning | Linear regression with weekly seasonality and a held-out error comparison |
-| Analytics | SQL aggregation, product rankings and daily revenue charts |
-| Software | FastAPI endpoints, input validation and automated tests |
+| Machine learning | [How the tests check for future data leakage](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/test_benchmark.py) |
+| Data analysis | [SQL aggregation and revenue comparisons](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/app.py) |
+| Software engineering | [Browser tests for CSV import, exports and mobile layouts](https://github.com/Elamathyy/Elamathyy/blob/main/projects/intelliops/browser-test.cjs) |
 
-[Run the project](https://github.com/Elamathyy/Elamathyy/tree/main/projects/intelliops#run-locally) · [Explore my repositories](https://github.com/Elamathyy?tab=repositories)
+## More projects
 
-I’m looking for opportunities in AI engineering, data analytics and software engineering.
+- [MoneyVault](https://github.com/Elamathyy/AT-App) — A React app with English and Tamil interfaces, local storage and QR code generation.
+- [Nexora-GDE](https://github.com/Elamathyy/Nexora-GDE-WEBSITE) — A web assistant project using React, TypeScript and the Gemini API.
+
+[Browse all public repositories](https://github.com/Elamathyy?tab=repositories)
