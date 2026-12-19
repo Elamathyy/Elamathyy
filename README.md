@@ -1,28 +1,48 @@
-# Elamathy
+# Elamathy E
 
-**AI engineering · Data analytics · Software development**
+**AI & Data Science student · Data analytics · Software engineering**
 
-I build tools for exploring data and checking how well predictions hold up. I’m looking for an entry-level role where I can work on models, analysis or the software people use to make decisions.
+I build data products that connect machine learning, analysis and usable interfaces. I’m a final-year B.Tech student seeking entry-level opportunities in AI engineering, data analytics and software development.
 
-## [IntelliOps](https://github.com/Elamathyy/intelliops) · Can a planner beat last week’s forecast?
+[LinkedIn](https://www.linkedin.com/in/elamathy-elanchezhian-78b972322/) · [GitHub projects](https://github.com/Elamathyy?tab=repositories)
 
-[Live dashboard](https://intelliops-elamathy.onrender.com) · [Source and methodology](https://github.com/Elamathyy/intelliops) · [90-second walkthrough](https://github.com/Elamathyy/intelliops/blob/main/demo.mp4)
+## Featured projects
 
-I compared five ways to predict daily bike rentals across **52 weekly forecasts**. Ridge reduced mean absolute error by **17.0%** against repeating last week. Its advantage over a four-week average was much smaller and statistically uncertain.
+### [ComplaintIQ](https://github.com/Elamathyy/complaintiq) · NLP and analytics
 
-Open **Bike demand** to inspect the biggest miss. On 29 October, Ridge predicted 6,231 rentals and the system recorded 22.
+[Live dashboard](https://complaintiq-elamathy.onrender.com/) · [API docs](https://complaintiq-elamathy.onrender.com/docs) · [Source](https://github.com/Elamathyy/complaintiq)
 
-[![Weekly error comparison and daily forecast replay](https://raw.githubusercontent.com/Elamathyy/intelliops/main/demand.png)](https://intelliops-elamathy.onrender.com)
+Built a complaint routing and analytics application using Python, FastAPI, TF-IDF and logistic regression. On 19,936 later complaints, the classifier reached **0.729 macro F1** and **82.48% accuracy**. The project documents sampling limitations and compares retrieval methods.
 
-| Area | Evidence |
+### [IntelliOps](https://github.com/Elamathyy/intelliops) · Demand forecasting
+
+[Live dashboard](https://intelliops-elamathy.onrender.com/) · [Methodology](https://github.com/Elamathyy/intelliops) · [Walkthrough](https://github.com/Elamathyy/intelliops/blob/main/demo.mp4)
+
+Compared forecasting methods across **52 weekly forecasts**. Ridge reduced mean absolute error by **17.0%** against repeating last week. Its advantage over a four-week average was smaller and statistically uncertain.
+
+[![Forecast comparison](https://raw.githubusercontent.com/Elamathyy/intelliops/main/demand.png)](https://intelliops-elamathy.onrender.com/)
+
+### Online Retail Sales Dashboard · Business analytics
+
+[Explore the live dashboard](https://elamathy-retail-analytics.netlify.app/)
+
+An interactive browser dashboard with country filters, monthly sales, invoice counts and market rankings. The web version uses the public UCI Online Retail dataset. My original portfolio dashboard was built in Power BI.
+
+## Skills
+
+| Area | Tools and methods |
 |---|---|
-| Machine learning | [2011 model selection, rolling forecasts and interval coverage](https://github.com/Elamathyy/intelliops/blob/main/benchmark.py) |
-| Data analysis | [UK retail results](https://github.com/Elamathyy/intelliops/blob/main/retail-results.csv) and [SQLite window functions](https://github.com/Elamathyy/intelliops/blob/main/ingest.py) |
-| Software engineering | [FastAPI](https://github.com/Elamathyy/intelliops/blob/main/app.py), [browser and API checks](https://github.com/Elamathyy/intelliops/blob/main/browser-test.cjs) and [CI](https://github.com/Elamathyy/intelliops/actions) |
+| Programming | Python, SQL, JavaScript, TypeScript |
+| Machine learning | scikit-learn, LightGBM, TF-IDF, model evaluation |
+| Analytics | Pandas, NumPy, Power BI, Excel, SQL |
+| Applications | FastAPI, Streamlit, React, SQLite, Git |
 
-## More projects
+## Experience
 
-- [MoneyVault](https://github.com/Elamathyy/AT-App) — A React app with English and Tamil interfaces, local storage and QR code generation.
-- [Nexora-GDE](https://github.com/Elamathyy/Nexora-GDE-WEBSITE) — A web assistant project using React, TypeScript and the Gemini API.
+- **Data Analyst Intern · Preludesys India** — Data preparation, analysis and business reporting.
+- **Front-End Developer Intern · AdroIT Technologies** — Dashboard components for an IBM Cognos Analytics project.
 
-[Browse all public repositories](https://github.com/Elamathyy?tab=repositories)
+## Additional work
+
+- [MoneyVault](https://github.com/Elamathyy/AT-App) — React application with English and Tamil interfaces.
+- [Nexora-GDE](https://github.com/Elamathyy/Nexora-GDE-WEBSITE) — Web assistant built with React and TypeScript.
