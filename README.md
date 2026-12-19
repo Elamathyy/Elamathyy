@@ -41,8 +41,3 @@ An interactive browser dashboard with country filters, monthly sales, invoice co
 
 - **Data Analyst Intern · Preludesys India** — Data preparation, analysis and business reporting.
 - **Front-End Developer Intern · AdroIT Technologies** — Dashboard components for an IBM Cognos Analytics project.
-
-## Additional work
-
-- [MoneyVault](https://github.com/Elamathyy/AT-App) — React application with English and Tamil interfaces.
-- [Nexora-GDE](https://github.com/Elamathyy/Nexora-GDE-WEBSITE) — Web assistant built with React and TypeScript.
