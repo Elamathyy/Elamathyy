@@ -4,7 +4,7 @@
 
 I build data products that connect machine learning, analysis and usable interfaces. I’m a final-year B.Tech student seeking entry-level opportunities in AI engineering, data analytics and software development.
 
-[LinkedIn](https://www.linkedin.com/in/elamathy-elanchezhian-78b972322/) · [GitHub projects](https://github.com/Elamathyy?tab=repositories)
+[Portfolio](https://elamathy-ai-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/elamathy-elanchezhian-796972322/) · [GitHub projects](https://github.com/Elamathyy?tab=repositories)
 
 ## Featured projects
 
